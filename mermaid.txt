@@ -1,0 +1,31 @@
+graph TD
+    Start([Start Triage]) --> ParseError[Parse Error<br/>LLM: Extract error info]
+    
+    ParseError --> DecideRetrieval{LLM Decision:<br/>Need code?}
+    
+    DecideRetrieval -->|Yes| RetrieveCode[Retrieve Code<br/>MCP: Fetch from GitHub]
+    DecideRetrieval -->|No| AnalyzeCode[Analyze Code<br/>LLM: Root cause analysis]
+    
+    RetrieveCode --> EvalRetrieval{LLM Evaluation:<br/>Retrieval OK?}
+    
+    EvalRetrieval -->|Proceed| AnalyzeCode
+    EvalRetrieval -->|Retry| RetrieveCode
+    EvalRetrieval -->|Skip| AnalyzeCode
+    
+    AnalyzeCode --> EvalAnalysis{LLM Evaluation:<br/>Analysis OK?}
+    
+    EvalAnalysis -->|Accept| GenerateReport[Generate Report]
+    EvalAnalysis -->|Refine| AnalyzeCode
+    EvalAnalysis -->|More Code| RetrieveCode
+    
+    GenerateReport --> End([End])
+    
+    style Start fill:#e1f5e1
+    style End fill:#ffe1e1
+    style DecideRetrieval fill:#fff4e1
+    style EvalRetrieval fill:#fff4e1
+    style EvalAnalysis fill:#fff4e1
+    style ParseError fill:#e1f0ff
+    style RetrieveCode fill:#e1f0ff
+    style AnalyzeCode fill:#e1f0ff
+    style GenerateReport fill:#e1f0ff
